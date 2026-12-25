@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>byte-scale</title>
+  <style>
+    :root { --bg:#0f172a; --card:#1e293b; --fg:#f1f5f9; --muted:#94a3b8; --accent:#38bdf8; --border:#334155; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:'Segoe UI',sans-serif; background:var(--bg); color:var(--fg); padding:32px 16px; }
+    main { max-width:680px; margin:0 auto; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:24px; }
+    h1 { margin:0 0 6px; font-size:1.45rem; }
+    p { margin:0 0 18px; color:var(--muted); }
+    label { display:flex; flex-direction:column; gap:6px; margin-bottom:12px; font-size:0.86rem; color:var(--muted); }
+    input, textarea { background:var(--bg); color:var(--fg); border:1px solid var(--border); border-radius:8px; padding:9px 10px; font-size:0.95rem; font-family:inherit; }
+    button { background:var(--accent); color:#fff; border:0; border-radius:8px; padding:8px 14px; font-weight:600; cursor:pointer; margin-bottom:12px; }
+    pre { background:var(--bg); border:1px solid var(--border); border-radius:8px; padding:14px; overflow:auto; white-space:pre-wrap; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>byte-scale</h1>
+    <p>IEC KiB/MiB/GiB vs SI KB/MB/GB storage unit converter</p>
+    <label>Megabytes (MB)<input id="mb" type="number" value="1000" /></label><pre id="out"></pre>
+  </main>
+  <script>
+    function go(){const v=+mb.value||0;const bytes=v*1e6;out.textContent=`Bytes: ${bytes.toLocaleString()}\nMiB (binary): ${(bytes/1048576).toFixed(2)}\nGiB (binary): ${(bytes/1073741824).toFixed(4)}\nGB (decimal): ${(bytes/1e9).toFixed(4)}`;}mb.oninput=go;go();
+  </script>
+</body>
+</html>
